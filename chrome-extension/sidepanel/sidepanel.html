@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoteStream AI Side Panel</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>NoteStream AI</h1>
+      </div>
+      <div class="header-actions">
+        <span class="badge" id="platform-badge">Ready</span>
+        <button type="button" class="btn-sm" id="open-webapp-btn" title="Open full NoteStream AI dashboard & history">
+          Open Web App
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Active Tab Info -->
+      <section class="card">
+        <div class="section-label">Active Browser Tab</div>
+        <p class="tab-title" id="tab-title">Detecting current tab...</p>
+
+        <label for="target-url" class="field-label">Selected Page / Meeting URL</label>
+        <input
+          id="target-url"
+          class="url-input"
+          type="url"
+          placeholder="https://meet.google.com/... or YouTube video URL"
+        />
+        <p class="hint-text" id="tab-hint" hidden></p>
+
+        <div class="server-row">
+          <label for="server-url" class="server-label">NoteStream Server</label>
+          <div class="server-controls">
+            <input
+              id="server-url"
+              type="url"
+              value="http://localhost:3002"
+              placeholder="https://your-app.vercel.app or http://localhost:3002"
+            />
+            <button type="button" class="chip-btn" id="preset-3000">3000</button>
+            <button type="button" class="chip-btn" id="preset-3002">3002</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meeting / Page Recorder Section -->
+      <section class="card controls-card" id="recorder-section">
+        <div class="timer-row">
+          <span class="timer" id="timer">00:00</span>
+          <span class="status-text" id="status-text">Idle</span>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="include-mic" checked />
+          <span>Also capture my microphone (every voice)</span>
+        </label>
+
+        <div class="button-stack">
+          <button type="button" id="start-btn" class="btn btn-danger">
+            Record Meeting Tab
+          </button>
+          <button type="button" id="stop-btn" class="btn btn-primary" hidden>
+            Stop &amp; Generate Notes + Transcript
+          </button>
+        </div>
+
+        <div id="error-box" class="error-box" role="alert" hidden></div>
+      </section>
+
+      <!-- YouTube Summarizer Section -->
+      <section class="card controls-card" id="youtube-section" hidden>
+        <div class="timer-row">
+          <span class="section-label" style="margin: 0">YouTube Summarizer</span>
+          <span class="status-text" id="yt-status-text">Ready</span>
+        </div>
+        <p class="yt-helper" id="yt-helper">
+          Extract timestamped notes, action items, and Q&amp;A context from this video.
+        </p>
+        <div class="button-stack">
+          <button type="button" id="youtube-btn" class="btn btn-primary">
+            Summarize Video
+          </button>
+        </div>
+        <div id="yt-error-box" class="error-box" role="alert" hidden></div>
+      </section>
+
+      <!-- Results View -->
+      <section class="card" id="results-card" hidden>
+        <div class="results-header">
+          <h2 id="result-title">Meeting Notes</h2>
+          <div class="export-actions">
+            <button type="button" class="btn-sm" id="copy-md-btn">Copy Markdown</button>
+            <button type="button" class="btn-sm" id="download-md-btn">Download .md</button>
+            <button type="button" class="btn-sm" id="download-audio-btn" hidden>
+              Download Audio
+            </button>
+            <button type="button" class="btn-sm btn-accent" id="sync-app-btn">
+              Open Full Details &amp; History
+            </button>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3>Executive Summary</h3>
+          <p id="result-summary" class="prose"></p>
+        </div>
+
+        <div class="block">
+          <h3>Action Items</h3>
+          <ul id="result-actions" class="list"></ul>
+        </div>
+
+        <div class="block">
+          <h3>Key Decisions</h3>
+          <ul id="result-decisions" class="list"></ul>
+        </div>
+
+        <div class="block">
+          <h3>Full Voice Transcript</h3>
+          <div id="result-transcript" class="transcript-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
